@@ -1,0 +1,239 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #111;
+    color: #fff;
+    font-family: 'Arial', sans-serif;
+}
+
+.container {
+    position: relative;
+    background-color: rgba(0, 0, 0, 0.8);
+    width: 100%;
+}
+
+/* ── PERSONAGENS ── */
+.personagens {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    align-items: center;
+    animation: fadeIn 2s ease-in-out;
+}
+
+.personagem {
+    width: 120px;
+    height: auto;
+    margin: 0 15px;
+    animation: slideIn 3s ease-in-out;
+}
+
+@keyframes slideIn {
+    from { transform: translateX(-100%); }
+    to   { transform: translateX(0); }
+}
+
+@keyframes fadeIn {
+    0%   { opacity: 0; transform: translateY(-30px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+/* ── TÍTULO COM FUNDO ── */
+.titulo-com-fundo {
+    position: absolute;
+    font-size: 4rem;
+    font-weight: bold;
+    color: transparent;
+    background: linear-gradient(45deg, #8A2BE2, #FF6347, #00BFFF, #FF69B4, #FFD700, #32CD32, #800080);
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: fadeIn 2s ease-in-out;
+    z-index: 2;
+    text-align: center;
+    width: 100%;
+    padding: 10px;
+    letter-spacing: 2px;
+    font-family: 'Comic Sans MS', sans-serif;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.651);
+}
+
+.titulo-com-fundo:before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(62, 66, 66, 0.507);
+    z-index: -1;
+    border-radius: 10px;
+}
+
+/* ── TÍTULO TEXTO ── */
+.titulo-texto {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3.5rem;
+    font-weight: bold;
+    color: transparent;
+    background: linear-gradient(45deg, #8A2BE2, #FF6347, #00BFFF, #FF69B4, #FFD700, #32CD32, #800080);
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: fadeIn 2s ease-in-out;
+    text-align: center;
+    width: 100%;
+    padding: 10px;
+    letter-spacing: 2px;
+}
+
+/* ── LAYOUT PRINCIPAL: esquerda | texto | direita ── */
+.texto-foto {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 40px 20px;
+}
+
+/* Colunas de fotos */
+.fotos-coluna {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    width: 200px;
+    flex-shrink: 0;
+}
+
+/* Texto central */
+.texto-central {
+    flex: 1;
+    min-width: 0;
+}
+
+.texto-central p {
+    font-family: 'Lora', serif;
+    font-size: 1.08rem;
+    line-height: 1.95;
+    color: #f0e6e6;
+    text-align: justify;
+    letter-spacing: 0.01em;
+}
+
+/* Fotos */
+.foto-rany {
+    width: 180px;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(255, 105, 180, 0.3);
+    transition: transform 0.3s ease;
+}
+
+.foto-rany:hover {
+    transform: scale(1.05);
+}
+
+/* ── ROSA ── */
+.rose-container {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 50px;
+    padding-bottom: 60px;
+    animation: sway 3s infinite ease-in-out alternate;
+}
+
+.stem {
+    width: 8px;
+    height: 150px;
+    background-color: green;
+    position: relative;
+    border-radius: 4px;
+}
+
+.leaf {
+    width: 30px;
+    height: 20px;
+    background-color: green;
+    position: absolute;
+    border-radius: 50%;
+}
+
+.leaf1 { left: -20px; top: 50px; transform: rotate(-30deg); }
+.leaf2 { right: -20px; top: 90px; transform: rotate(30deg); }
+
+.flower {
+    position: absolute;
+    top: -20px;
+}
+
+.petal {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    background-color: red;
+    border-radius: 50%;
+}
+
+.petal1 { top: 0; left: 10px; }
+.petal2 { top: -10px; left: -5px; }
+.petal3 { top: -10px; left: 25px; }
+.petal4 { top: -25px; left: 10px; }
+.petal5 { top: -15px; left: 10px; background-color: darkred; }
+
+@keyframes sway {
+    0%   { transform: rotate(-5deg); }
+    100% { transform: rotate(5deg); }
+}
+
+/* ── PÉTALAS CAINDO ── */
+.petalas-container {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.petala {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    background-color: violet;
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: cair linear infinite;
+}
+
+@keyframes cair {
+    from { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+    to   { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+}
+
+/* ── RESPONSIVO ── */
+@media screen and (max-width: 768px) {
+    .texto-foto {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .fotos-coluna {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        width: 100%;
+    }
+
+    .foto-rany {
+        width: 140px;
+    }
+
+    .texto-central p {
+        font-size: 1rem;
+    }
+}
